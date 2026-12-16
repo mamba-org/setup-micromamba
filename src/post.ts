@@ -117,8 +117,8 @@ const cleanup = (options: Options) => {
 const run = async () => {
   const options = getOptions()
 
-  const cacheDownloadsCacheHit = JSON.parse(core.getState('cacheDownloadsCacheHit'))
-  if (!cacheDownloadsCacheHit) {
+  // Setup may exit before it records whether the downloads cache was hit.
+  if (core.getState('cacheDownloadsCacheHit') === 'false') {
     await saveCacheDownloads(options)
   }
   await cleanup(options)
