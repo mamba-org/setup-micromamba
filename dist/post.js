@@ -76464,8 +76464,7 @@ var cleanup = (options) => {
 };
 var run = async () => {
   const options = getOptions();
-  const cacheDownloadsCacheHit = JSON.parse(core6.getState("cacheDownloadsCacheHit"));
-  if (!cacheDownloadsCacheHit) {
+  if (core6.getState("cacheDownloadsCacheHit") === "false") {
     await saveCacheDownloads(options);
   }
   await cleanup(options);
