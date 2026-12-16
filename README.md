@@ -203,11 +203,10 @@ If nothing is specified, `setup-micromamba` will create a `.condarc` next to the
 
 If you want to cache your micromamba environment or packages, you can do this by setting the `cache-environment` (or `cache-environment-key`) or `cache-downloads` (or `cache-downloads-key`) inputs.
 
-If `cache-environment` is set to `true` and `cache-environment-key` is not specified, `setup-micromamba` will use the default cache key (`micromamba-environment`). Similar behavior applies to `cache-downloads` and `cache-downloads-key`.
+The `cache-environment-key` and `cache-downloads-key` inputs are **prefixes**, not complete cache keys. If caching is enabled without an explicit prefix, the action uses `micromamba-environment-` for environments and `micromamba-downloads-` for downloads.
 
-> [!NOTE]
-> Note that the specified cache key is only the prefix of the real cache key.
-> `setup-micromamba` will append a hash of the environment file and the `custom-args` as well as the environment name and OS to the cache key.
+- **Environment cache:** the action adds the Conda platform (for example, `linux-64`), the environment name if provided, and hashes of the `create-args` input, the micromamba root path, and the micromamba binary. If an environment file is provided, the action also includes a hash of its contents.
+- **Downloads cache:** the action adds only the Conda platform to the prefix. Environments on the same platform can share downloaded packages when they use the same downloads prefix.
 
 ```yml
 - uses: mamba-org/setup-micromamba@v3
